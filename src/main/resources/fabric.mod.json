@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "id": "koifish",
+  "version": "${version}",
+  "name": "Koifish",
+  "description": "",
+  "authors": [],
+  "contact": {},
+  "license": "All-Rights-Reserved",
+  "icon": "assets/koifish/icon.png",
+  "environment": "*",
+  "entrypoints": {
+    "fabric-datagen": [
+      "de.ovilli.koifish.client.KoifishDataGenerator"
+    ],
+    "client": [
+      "de.ovilli.koifish.client.KoifishClient"
+    ],
+    "main": [
+      "de.ovilli.koifish.Koifish"
+    ]
+  },
+  "mixins": [
+    "koifish.mixins.json",
+    {
+      "config": "koifish.client.mixins.json",
+      "environment": "client"
+    }
+  ],
+  "depends": {
+    "fabricloader": ">=${loader_version}",
+    "fabric": "*",
+    "minecraft": "${minecraft_version}"
+  }
+}

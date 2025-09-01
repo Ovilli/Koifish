@@ -1,0 +1,10 @@
+{
+  "type": "minecraft:campfire_cooking",
+  "category": "food",
+  "cookingtime": 600,
+  "experience": 0.35,
+  "ingredient": "koifish:item/raw_koi",
+  "result": {
+    "id": "koifish:item/cooked_koi"
+  }
+}
