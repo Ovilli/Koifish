@@ -1,8 +1,9 @@
 package de.ovilli.koifish.entity;
 
+import de.ovilli.koifish.entity.variant.KoifishVariant;
+import de.ovilli.koifish.registry.ModItems;
 import net.minecraft.entity.*;
 import net.minecraft.entity.ai.goal.SwimAroundGoal;
-import net.minecraft.entity.ai.goal.Goal;
 import net.minecraft.entity.attribute.DefaultAttributeContainer;
 import net.minecraft.entity.attribute.EntityAttributes;
 import net.minecraft.entity.damage.DamageSource;
@@ -10,9 +11,7 @@ import net.minecraft.entity.data.DataTracker;
 import net.minecraft.entity.data.TrackedData;
 import net.minecraft.entity.data.TrackedDataHandlerRegistry;
 import net.minecraft.entity.passive.SchoolingFishEntity;
-import net.minecraft.entity.player.PlayerEntity;
 import net.minecraft.item.ItemStack;
-import net.minecraft.item.Items;
 import net.minecraft.server.world.ServerWorld;
 import net.minecraft.sound.SoundEvent;
 import net.minecraft.sound.SoundEvents;
@@ -21,10 +20,7 @@ import net.minecraft.world.ServerWorldAccess;
 import net.minecraft.world.World;
 import org.jetbrains.annotations.Nullable;
 
-import java.util.function.IntFunction;
-
 public class KoifishEntity extends SchoolingFishEntity {
-
     public final AnimationState idleAnimationState = new AnimationState();
     public final AnimationState swimAnimationState = new AnimationState();
     public final AnimationState flopAnimationState = new AnimationState();
@@ -36,7 +32,6 @@ public class KoifishEntity extends SchoolingFishEntity {
 
     public KoifishEntity(EntityType<? extends KoifishEntity> type, World world) {
         super(type, world);
-        this.dataTracker.set(VARIANT, Variant.DEFAULT.index);
     }
 
     public static DefaultAttributeContainer.Builder createAttributes() {
@@ -69,7 +64,7 @@ public class KoifishEntity extends SchoolingFishEntity {
 
     @Override
     public ItemStack getBucketItem() {
-        return new ItemStack(Items.SALMON_BUCKET);
+        return new ItemStack(ModItems.KOIFISH_BUCKET);
     }
 
     @Override
@@ -92,93 +87,65 @@ public class KoifishEntity extends SchoolingFishEntity {
         return SoundEvents.ENTITY_SALMON_FLOP;
     }
 
+
+
     @Override
     protected void initDataTracker(DataTracker.Builder builder) {
         super.initDataTracker(builder);
-        builder.add(VARIANT, Variant.DEFAULT.index);
+        builder.add(VARIANT, KoifishVariant.DEFAULT.getId());
     }
 
-    public void setVariant(Variant variant) {
-        this.dataTracker.set(VARIANT, variant.index);
+    public KoifishVariant getVariant() {
+        return KoifishVariant.byId(this.dataTracker.get(VARIANT));
     }
 
-    public Variant getVariant() {
-        return Variant.FROM_INDEX.apply(this.dataTracker.get(VARIANT));
+    public void setVariant(KoifishVariant variant) {
+        this.dataTracker.set(VARIANT, variant.getId());
+    }
+
+    @Override
+    public void writeData(net.minecraft.storage.WriteView view) {
+        super.writeData(view);
+        view.putInt("Variant", this.getVariant().getId());
+    }
+
+    @Override
+    public void readData(net.minecraft.storage.ReadView view) {
+        super.readData(view);
+        int variantId = view.getInt("Variant", KoifishVariant.DEFAULT.getId());
+        this.setVariant(KoifishVariant.byId(variantId));
     }
 
     @Nullable
     @Override
-    public EntityData initialize(ServerWorldAccess world, LocalDifficulty difficulty,
-                                 SpawnReason spawnReason, @Nullable EntityData entityData) {
-        int rand = this.random.nextInt(100);
-        if (rand < 30) setVariant(Variant.SMALL);
-        else if (rand < 80) setVariant(Variant.MEDIUM);
-        else setVariant(Variant.LARGE);
-
+    public EntityData initialize(ServerWorldAccess world, LocalDifficulty difficulty, SpawnReason spawnReason,
+                                 @Nullable EntityData entityData) {
+        KoifishVariant[] variants = KoifishVariant.values();
+        this.setVariant(variants[this.random.nextInt(variants.length)]);
         return super.initialize(world, difficulty, spawnReason, entityData);
     }
 
-    public float getVariantScale() {
-        return this.getVariant().scale;
-    }
 
     @Override
     protected void initGoals() {
         super.initGoals();
-        this.goalSelector.add(1, new SwimAroundGoal(this, 1.0, 40)); // speed + chance
+        this.goalSelector.add(1, new SwimAroundGoal(this, 1.0, 40));
         this.goalSelector.add(3, new net.minecraft.entity.ai.goal.LookAroundGoal(this));
     }
 
-
     public void dropKoifishItems() {
         if (!this.getWorld().isClient()) {
-            int amount;
-            switch (this.getVariant()) {
-                case SMALL -> amount = 1;
-                case MEDIUM -> amount = 2;
-                case LARGE -> amount = 3;
-                default -> amount = 1;
-            }
-
+            int amount = 1;
             ServerWorld serverWorld = (ServerWorld) this.getWorld();
             for (int i = 0; i < amount; i++) {
-                this.dropItem(serverWorld, Items.COD);
+                this.dropItem(serverWorld, ModItems.RAW_KOI);
             }
         }
     }
-
-
 
     @Override
     public void onDeath(DamageSource source) {
         super.onDeath(source);
         dropKoifishItems();
-    }
-
-    public enum Variant {
-        SMALL("small", 0, 0.5f),
-        MEDIUM("medium", 1, 1.0f),
-        LARGE("large", 2, 1.5f);
-
-        public static final Variant DEFAULT = MEDIUM;
-        static final IntFunction<Variant> FROM_INDEX = index -> {
-            if (index < 0) return SMALL;
-            if (index > 2) return LARGE;
-            return values()[index];
-        };
-
-        final String id;
-        final int index;
-        final float scale;
-
-        Variant(String id, int index, float scale) {
-            this.id = id;
-            this.index = index;
-            this.scale = scale;
-        }
-
-        public String getId() {
-            return this.id;
-        }
     }
 }

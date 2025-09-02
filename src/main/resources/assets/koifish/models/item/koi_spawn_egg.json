@@ -1,6 +1,6 @@
 {
-  "model": {
-    "type": "minecraft:model",
-    "model": "koifish:item/koi_spawn_egg"
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "koifish:item/koi_spawn_egg"
   }
 }

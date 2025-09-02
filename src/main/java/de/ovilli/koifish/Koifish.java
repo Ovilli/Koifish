@@ -2,6 +2,7 @@ package de.ovilli.koifish;
 
 import de.ovilli.koifish.entity.KoifishEntity;
 import de.ovilli.koifish.registry.ModEntities;
+import de.ovilli.koifish.registry.ModItemGroups;
 import de.ovilli.koifish.registry.ModItems;
 import net.fabricmc.api.ModInitializer;
 import net.fabricmc.fabric.api.object.builder.v1.entity.FabricDefaultAttributeRegistry;
@@ -18,7 +19,7 @@ public class Koifish implements ModInitializer {
     public void onInitialize() {
         ModEntities.registerModEntities();
         ModItems.registerModItems();
-
+        ModItemGroups.registerItemGroups();
         FabricDefaultAttributeRegistry.register(ModEntities.KOIFISCH, KoifishEntity.createAttributes());
     }
 }
