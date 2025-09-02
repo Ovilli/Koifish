@@ -3,9 +3,15 @@
   "id": "koifish",
   "version": "${version}",
   "name": "Koifish",
-  "description": "",
-  "authors": [],
-  "contact": {},
+  "description": "Adds Kois to Minecraft – Swim, feed, and enjoy your new aquatic friends!",
+  "authors": ["Ovilli"],
+  "contact": {
+    "homepage": "https://github.com/Ovilli",
+    "support": "https://www.patreon.com/c/Ovilli",
+    "email": "ovilli.modding@gmail.com",
+    "source": "https://github.com/Ovilli/Koifish",
+    "issues": "https://github.com/Ovilli/Koifish/issues"
+  },
   "license": "All-Rights-Reserved",
   "icon": "assets/koifish/icon.png",
   "environment": "*",
@@ -28,8 +34,21 @@
     }
   ],
   "depends": {
-    "fabricloader": ">=${loader_version}",
+    "fabricloader": ">=0.16.14",
     "fabric": "*",
     "minecraft": "${minecraft_version}"
+  },
+  "contributors": [
+    "Ovilli"
+  ],
+  "custom": {
+    "modmenu": {
+      "links": {
+        "Homepage": "https://github.com/Ovilli",
+        "Support": "https://www.patreon.com/c/Ovilli",
+        "Email": "mailto:ovilli.modding@gmail.com",
+        "Source": "https://github.com/Ovilli/Koifish"
+      }
+    }
   }
 }
