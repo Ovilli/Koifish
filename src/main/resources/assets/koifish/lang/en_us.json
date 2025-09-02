@@ -1,0 +1,8 @@
+{
+  "item.koifish.raw_koi": "Raw Koi",
+  "item.koifish.cooked_koi": "Cooked Koi",
+  "item.koifish.koi_bucket": "Bucket of Koi",
+  "item.koifish.koi_spawn_egg": "Koi Spawn Egg",
+  "itemgroup.koifish.cooked_koi" : "Koi Mod Items",
+  "entity.koifish.koifish": "Koi"
+}

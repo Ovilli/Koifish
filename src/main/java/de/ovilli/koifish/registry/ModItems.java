@@ -29,12 +29,8 @@ public class ModItems {
             .food(ModFoodComponents.COOKED_KOI)));
 
 
-    public static final Item KOIFISH_BUCKET = registerItem("koi_bucket.json",
+    public static final Item KOIFISH_BUCKET = registerItem("koi_bucket",
             settings -> new KoifishBucketItem(Fluids.WATER, settings));
-
-
-
-
 
 
 
