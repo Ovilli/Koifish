@@ -1,0 +1,9 @@
+{
+  "item.koifish.raw_koi": "Сирий парчевий короп",
+  "item.koifish.cooked_koi": "Смажений парчевий короп",
+  "item.koifish.koi_bucket": "Відро з парчевим коропом",
+  "item.koifish.koi_spawn_egg": "Яйце виклику парчевого коропа",
+  "itemgroup.koifish.cooked_koi" : "Koifish",
+  "entity.koifish.koifish": "Парчевий короп",
+  "modmenu.descriptionTranslation.koifish": "Додає парчевого коропа до Minecraft — плавай, годуй та насолоджуйся своїми новими водяними друзями"
+}
